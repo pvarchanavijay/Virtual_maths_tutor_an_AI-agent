@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathMate | Learn Maths with Emma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="{{ url_for('static', filename='js/avatar.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/playful.js') }}"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MathMate home">
+        <span class="brand-mark">∑</span>
+        <span>Math<span class="brand-accent">Mate</span><small>LEARN WITH CONFIDENCE</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="classroom-pill"><span class="live-dot"></span> Emma's classroom</span>
+        <button class="icon-button" id="soundToggle" title="Toggle voice" aria-label="Toggle voice">🔊</button>
+        <div class="user-avatar">A</div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL MATHS CLASSROOM</p>
+          <h1>Let's make maths <em>make sense.</em></h1>
+          <p class="subheading">Ask Emma anything. We'll solve it together, one chalk stroke at a time.</p>
+        </div>
+        <div class="level-chip"><span>✦</span> Learn at your own pace</div>
+      </section>
+
+      <section class="classroom-layout">
+        <aside class="teacher-panel">
+          <div class="teacher-stage">
+            <div class="stage-glow"></div>
+            <div class="teacher-status"><span class="live-dot"></span> YOUR TUTOR</div>
+            <canvas class="emma-image" id="emmaCanvas" role="img" aria-label="Emma, your maths teacher" data-src="{{ url_for('static', filename='images/emma.png') }}"></canvas>
+            <div class="teacher-nameplate">
+              <span class="name-sparkle">✦</span>
+              <div><strong>Emma</strong><small>Your maths teacher</small></div>
+              <span class="wave-icon">〰</span>
+            </div>
+          </div>
+          <div class="teacher-message">
+            <div class="message-heading"><span class="emma-dot">E</span><strong>Emma says</strong><span class="typing-indicator" id="typingIndicator">● ● ●</span></div>
+            <p id="teacherSpeech">Hello! I'm Emma. Share a maths question and I'll explain every step on our blackboard.</p>
+          </div>
+          <div class="teacher-controls">
+            <button class="secondary-button" id="repeatSpeech">↻ Repeat explanation</button>
+            <span class="voice-note">🔈 Voice explanation</span>
+          </div>
+        </aside>
+
+        <section class="board-panel">
+          <div class="board-toolbar">
+            <div class="board-title"><span class="chalk-icon">▰</span><div><strong>THE BLACKBOARD</strong><small>Emma's working space</small></div></div>
+            <div class="board-actions">
+              <span class="chalk-label"><i></i> CHALK MODE</span>
+              <button class="board-tool" id="clearBoard" title="Clear board">⌫ <span>Clear</span></button>
+            </div>
+          </div>
+          <div class="blackboard-frame">
+            <div class="board-surface" id="boardSurface">
+              <div class="board-topline"><span>✧ TODAY'S LESSON</span><span id="stepCounter">READY TO BEGIN</span></div>
+              <div class="board-content" id="boardContent">
+                <p class="board-welcome">Let's solve something<br><span>together!</span></p>
+                <p class="board-hint">Your solution will appear here, written in chalk.</p>
+              </div>
+              <div class="chalk-cursor" id="chalkCursor" aria-hidden="true">▰</div>
+              <div class="board-footer"><span>✦ THINK • WRITE • UNDERSTAND ✦</span><span class="board-dust">▪ ▫ ▪</span></div>
+            </div>
+            <div class="chalk-tray"><span class="chalk-piece white"></span><span class="chalk-piece pink"></span><span class="chalk-piece blue"></span><span class="eraser"></span></div>
+          </div>
+          <div class="step-controls">
+            <button class="secondary-button" id="previousStep" disabled>← Previous</button>
+            <div class="step-progress"><span id="progressText">Waiting for a question</span><div class="progress-track"><div id="progressBar"></div></div></div>
+            <button class="secondary-button" id="pauseLesson" disabled>Play</button>
+            <button class="primary-button" id="nextStep" disabled>Next step →</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="ask-card">
+        <div class="ask-icon">✎</div>
+        <div class="ask-copy"><h2>What shall we solve today?</h2><p>Type any maths question.</p></div>
+        <form id="questionForm" class="question-form">
+          <label class="sr-only" for="questionInput">Your maths question</label>
+          <input id="questionInput" type="text" autocomplete="off" placeholder="e.g. Solve 3x + 6 = 18">
+          <button type="submit" class="solve-button" id="solveButton">Ask Emma <span>↗</span></button>
+        </form>
+        <div class="quick-prompts"><span>TRY:</span><button data-question="Solve 3x + 6 = 18">3x + 6 = 18</button><button data-question="What is the area of a circle with radius 7?">Area of a circle</button><button data-question="Solve x squared minus 5x plus 6 equals 0">Quadratic equation</button></div>
+      </section>
+
+      <footer class="footer-note"><span>✦</span> Every great mathematician started with a question. <span>Made for curious minds.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
