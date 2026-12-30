@@ -1,3 +1,4 @@
+
 # MathMate
 Emma, an animated maths tutor: type a question and she solves it on the blackboard, step by step, with a female voice.
 
@@ -13,3 +14,6 @@ Emma, an animated maths tutor: type a question and she solves it on the blackboa
 
 Optional `.env` settings: `GEMINI_MODEL`, `GEMINI_TTS_MODEL`, `GEMINI_VOICE`.
 If Gemini's voice is unavailable, the browser's voice is used.
+# virtual-maths-tutor-an-agent
+Virtual maths tutor — an agent project
+
